@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سلة المشتريات والدفع - متجري الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+        @media (max-width: 992px) { .cart-layout { grid-template-columns: 1fr; } }
+        
+        .cart-items-wrapper {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        .cart-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .quantity-control { display: flex; align-items: center; gap: 10px; }
+        .qty-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--transition-speed); }
+        .qty-btn:hover { background: var(--primary-color); color: white; border-color: var(--primary-color); }
+
+        .summary-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .coupon-box { display: flex; gap: 8px; }
+        .price-summary-line { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem; }
+        
+        /* تنسيق فورم الشحن الجديد */
+        .shipping-form {
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+            margin-top: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .shipping-form h4 { color: var(--primary-color); margin: 0; font-size: 1rem; font-weight: 700; }
+        .shipping-input { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-color); color: var(--text-color); font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+    <header></header>
+
+    <main class="container">
+        <h2 style="color:var(--primary-color); margin-top: 30px;"><i class="fas fa-shopping-cart"></i> سلة المشتريات وتأكيد الطلب</h2>
+        
+        <div class="cart-layout" id="cartLayoutContainer">
+            </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>

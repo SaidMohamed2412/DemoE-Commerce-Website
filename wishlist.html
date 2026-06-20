@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متجري الذكي - المفضلة</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header></header>
+
+    <main class="container">
+      <h2
+        id="wishlistTitle"
+        style="margin-bottom: 25px; color: var(--primary-color)"
+      >
+        ❤️ المنتجات المفضلة لديك
+      </h2>
+      <div class="products-grid" id="wishlistGrid">
+        <!-- كروت المفضلة هنا -->
+      </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="js/app.js"></script>
+    <script>
+      function initPage() {
+        renderWishlist();
+      }
+
+      function renderWishlist() {
+        const grid = document.getElementById("wishlistGrid");
+        if (!grid) return;
+
+        const lang = localStorage.getItem("lang") || "ar";
+        const wishlist =
+          JSON.parse(localStorage.getItem("wishlist_items")) || [];
+
+        if (wishlist.length === 0) {
+          grid.parentElement.innerHTML = `<div style="text-align:center; padding:50px; color:#7f8c8d;"><h2>${lang === "ar" ? "قائمة المفضلة فارغة حالياً! 💔" : "Your Wishlist is empty! 💔"}</h2><a href="index.html" class="btn btn-primary" style="margin-top:20px;">${lang === "ar" ? "تصفح المنتجات الآن" : "Shop Now"}</a></div>`;
+          return;
+        }
+
+        grid.innerHTML = "";
+        wishlist.forEach((item) => {
+          const title = lang === "ar" ? item.title_ar : item.title_en;
+          grid.innerHTML += `
+                    <div class="product-card">
+                        <img src="${item.image}" alt="${title}">
+                        <h3 style="margin: 10px 0;">${title}</h3>
+                        <div class="product-price"> ج.م ${item.price}</div>
+                        <div class="card-footer-buttons" style="margin-top:15px; display:flex; gap:10px;">
+                            <button class="btn btn-danger" style="flex:1;" onclick="removeFromWishlist(${item.id})">${lang === "ar" ? "🗑️ إزالة" : "🗑️ Remove"}</button>
+                        </div>
+                    </div>
+                `;
+        });
+      }
+
+      window.removeFromWishlist = function (id) {
+        let wishlist = JSON.parse(localStorage.getItem("wishlist_items")) || [];
+        wishlist = wishlist.filter((item) => item.id !== id);
+        localStorage.setItem("wishlist_items", JSON.stringify(wishlist));
+
+        // تحديث عدادات الهيدر وإعادة بناء الصفحة
+        if (typeof renderNavbarAndFooter === "function")
+          renderNavbarAndFooter();
+        renderWishlist();
+        showToast(
+          localStorage.getItem("lang") === "ar"
+            ? "تمت الإزالة من المفضلة"
+            : "Removed from wishlist",
+          "danger",
+        );
+      };
+    </script>
+  </body>
+</html>

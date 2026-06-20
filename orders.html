@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلباتي وتتبع الشحن</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .order-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: var(--shadow-sm); }
+        .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px; }
+        .status-tracker { display: inline-block; padding: 6px 15px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; }
+        .status-review { background: #f39c12; color: white; }
+        .status-confirmed { background: #3498db; color: white; }
+        .status-preparing { background: #9b59b6; color: white; }
+        .status-shipping { background: #e67e22; color: white; }
+        .status-delivered { background: var(--success-color); color: white; }
+        .status-cancelled { background: var(--danger-color); color: white; }
+    </style>
+</head>
+<body>
+
+    <header></header>
+    <main class="container" style="margin-top:40px;">
+        <h2><i class="fas fa-box-open"></i> سجل طلباتك وحالة الشحن المباشرة</h2>
+        <div id="clientOrdersContainer" style="margin-top:20px;"></div>
+    </main>
+    <footer></footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        function initPage() {
+            renderClientOrders();
+        }
+
+        function renderClientOrders() {
+            const container = document.getElementById('clientOrdersContainer');
+            if(!container) return;
+
+            const session = JSON.parse(localStorage.getItem('current_session'));
+            if(!session) {
+                container.innerHTML = "<h3>برجاء تسجيل الدخول لعرض طلباتك.</h3>";
+                return;
+            }
+
+            const allOrders = JSON.parse(localStorage.getItem('store_orders')) || [];
+            // تصفية الطلبات الخاصة بالعميل الحالي فقط
+            const myOrders = allOrders.filter(o => o.customerEmail === session.email).reverse();
+
+            if(myOrders.length === 0) {
+                container.innerHTML = "<p style='color:var(--text-muted);'>لم تقم بإجراء أي طلبات حتى الآن.</p>";
+                return;
+            }
+
+            container.innerHTML = myOrders.map(order => {
+                let statusClass = "status-review";
+                if(order.status === "تم التأكيد") statusClass = "status-confirmed";
+                if(order.status === "جاري التجهيز") statusClass = "status-preparing";
+                if(order.status === "خرج للتوصيل") statusClass = "status-shipping";
+                if(order.status === "تم التوصيل") statusClass = "status-delivered";
+                if(order.status === "ملغي") statusClass = "status-cancelled";
+
+                // زر إلغاء الطلب يظهر فقط إذا كان الطلب قيد المراجعة
+                const cancelBtn = order.status === "قيد المراجعة" 
+                    ? `<button class="btn btn-danger btn-cancel-order" data-id="${order.orderId}" style="padding:5px 10px; font-size:0.8rem;">إلغاء الطلب ❌</button>` 
+                    : '';
+
+                const itemsText = order.items.map(i => `${i.title_ar} (${i.quantity} قطع)`).join(' ، ');
+
+                return `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <strong>رقم الطلب: #${order.orderId}</strong>
+                                <div style="font-size:0.8rem; color:var(--text-muted);">التاريخ: ${order.date}</div>
+                            </div>
+                            <div>
+                                <span class="status-tracker ${statusClass}">المرحلة الحالية: ${order.status}</span>
+                            </div>
+                        </div>
+                        <p style="margin-bottom:10px;">📦 <b>المنتجات:</b> ${itemsText}</p>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">📍 <b>عنوان الشحن:</b> ${order.address} | 📞 ${order.phone}</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:15px; border-top:1px dashed var(--border-color); padding-top:10px;">
+                            <strong>إجمالي الفاتورة: <span style="color:var(--success-color); font-size:1.2rem;"> ج.م ${order.total}</span></strong>
+                            ${cancelBtn}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // ربط حدث الإلغاء للعميل
+            document.querySelectorAll('.btn-cancel-order').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = parseInt(e.target.getAttribute('data-id'));
+                    if(confirm("هل أنت متأكد من رغبتك في إلغاء هذا الطلب نهائياً؟")) {
+                        let orders = JSON.parse(localStorage.getItem('store_orders')) || [];
+                        const oIdx = orders.findIndex(o => o.orderId === id);
+                        if(oIdx !== -1) {
+                            orders[oIdx].status = "ملغي";
+                            localStorage.setItem('store_orders', JSON.stringify(orders));
+                            showToast("تم إلغاء طلبك بنجاح", "danger");
+                            renderClientOrders();
+                        }
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>

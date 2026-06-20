@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم الإدارية - متجري الذكي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* شريط التنقل بالأيقونات الجديد */
+        .quick-nav { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
+        .quick-nav-btn { background: var(--card-bg); border: 1px solid var(--border-color); padding: 12px 20px; border-radius: var(--radius-md); font-weight: bold; color: var(--text-color); text-decoration: none; display: flex; align-items: center; gap: 8px; box-shadow: var(--shadow-sm); transition: all var(--transition-speed); cursor: pointer; }
+        .quick-nav-btn:hover { background: var(--primary-color); color: white; transform: translateY(-3px); }
+        
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 25px; margin-bottom: 30px; }
+        .kpi-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 20px; transition: transform var(--transition-speed); }
+        .kpi-card:hover { transform: translateY(-5px); }
+        .kpi-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #fff; }
+        
+        .admin-section { background: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); margin-bottom: 30px; scroll-margin-top: 100px; }
+        .admin-title { font-size: 1.3rem; font-weight: 800; color: var(--primary-color); margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .full-width { grid-column: 1 / -1; }
+        
+        .table-responsive { width: 100%; overflow-x: auto; margin-top: 15px; }
+        .admin-table { width: 100%; border-collapse: collapse; text-align: right; }
+        .admin-table th, .admin-table td { padding: 12px; border-bottom: 1px solid var(--border-color); }
+        
+        .images-upload-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 5px; }
+        .img-preview-mini { width: 100%; height: 65px; object-fit: contain; border: 1px solid var(--border-color); margin-top: 5px; background: #fff; border-radius: 4px; display: none; }
+    </style>
+</head>
+<body>
+
+    <header></header>
+
+    <main class="container">
+        
+        <div class="quick-nav">
+            <a href="#stats-section" class="quick-nav-btn"><i class="fas fa-chart-pie" style="color: var(--secondary-color);"></i> الإحصائيات العامة</a>
+            <a href="#add-section" class="quick-nav-btn"><i class="fas fa-plus-circle" style="color: var(--primary-color);"></i> إضافة منتج جديد</a>
+            <a href="#inventory-section" class="quick-nav-btn"><i class="fas fa-boxes" style="color: var(--success-color);"></i> جرد المستودع</a>
+            <a href="#orders-section" class="quick-nav-btn"><i class="fas fa-truck" style="color: var(--danger-color);"></i> طلبات الشحن</a>
+        </div>
+
+        <div id="stats-section" class="dashboard-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: var(--primary-color);"><i class="fas fa-boxes"></i></div>
+                <div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">إجمالي المنتجات</div>
+                    <h3 id="kpiTotalProducts" style="margin: 5px 0 0 0; font-size: 1.8rem; font-weight: 800;">0</h3>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: var(--success-color);"><i class="fas fa-shopping-cart"></i></div>
+                <div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">إجمالي الطلبات</div>
+                    <h3 id="kpiTotalOrders" style="margin: 5px 0 0 0; font-size: 1.8rem; font-weight: 800;">0</h3>
+                </div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon" style="background: var(--secondary-color);"><i class="fas fa-wallet"></i></div>
+                <div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">إجمالي المبيعات الأكيدة</div>
+                    <h3 id="kpiTotalSales" style="margin: 5px 0 0 0; font-size: 1.8rem; font-weight: 800;">$0</h3>
+                </div>
+            </div>
+        </div>
+
+        <section id="add-section" class="admin-section">
+            <h3 class="admin-title"><i class="fas fa-plus-circle"></i> إضافة منتج جديد للمخزن</h3>
+            <form id="addProductForm" class="form-grid">
+                <div>
+                    <label>اسم المنتج (بالعربية):</label>
+                    <input type="text" id="pTitleAr" class="form-control" placeholder="مثال: آيفون 15 برو" required>
+                </div>
+                <div>
+                    <label>اسم المنتج (بالإنجليزية):</label>
+                    <input type="text" id="pTitleEn" class="form-control" placeholder="مثال: iPhone 15 Pro" required>
+                </div>
+                <div>
+                    <label>السعر بالجنيه(ج.م):</label>
+                    <input type="number" id="pPrice" class="form-control" placeholder="100" min="1" required>
+                </div>
+                <div>
+                    <label>الكمية المتاحة بالمخزن:</label>
+                    <input type="number" id="pStock" class="form-control" placeholder="10" min="0" required>
+                </div>
+                <div>
+                    <label>التصنيف (بالعربية):</label>
+                    <input type="text" id="pCategoryAr" class="form-control" placeholder="مثال: هواتف" required>
+                </div>
+                <div>
+                    <label>التصنيف (بالإنجليزية):</label>
+                    <input type="text" id="pCategoryEn" class="form-control" placeholder="مثال: Phones" required>
+                </div>
+                
+                <div class="full-width">
+                    <label>صور المنتج (يمكنك رفع حتى 3 صور لتفعيل المعرض التفاعلي):</label>
+                    <div class="images-upload-grid">
+                        <div>
+                            <input type="file" id="pImgFile1" class="form-control" accept="image/*" required>
+                            <img id="pImgPreview1" class="img-preview-mini">
+                        </div>
+                        <div>
+                            <input type="file" id="pImgFile2" class="form-control" accept="image/*">
+                            <img id="pImgPreview2" class="img-preview-mini">
+                        </div>
+                        <div>
+                            <input type="file" id="pImgFile3" class="form-control" accept="image/*">
+                            <img id="pImgPreview3" class="img-preview-mini">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="full-width">
+                    <label>وصف المنتج التفصيلي (بالعربية):</label>
+                    <textarea id="pDescAr" class="form-control" rows="3" placeholder="اكتب مواصفات المنتج هنا..." required></textarea>
+                </div>
+
+                <div class="full-width">
+                    <button type="submit" class="btn btn-primary" style="width:100%; padding: 12px; font-weight:700;"><i class="fas fa-cloud-upload-alt"></i> إدراج المنتج في السيستم أوفلاين</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="inventory-section" class="admin-section">
+            <h3 class="admin-title"><i class="fas fa-boxes"></i> إدارة وجرد المنتجات بالمخازن</h3>
+            <div class="table-responsive">
+                <table class="admin-table" id="adminProductsTable">
+                    </table>
+            </div>
+        </section>
+
+        <section id="orders-section" class="admin-section">
+            <h3 class="admin-title"><i class="fas fa-truck-loading"></i> طلبات الشحن والمبيعات الحالية</h3>
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr style="background:var(--bg-color); border-bottom:2px solid var(--border-color);">
+                            <th style="padding:12px;">رقم وتاريخ الطلب</th>
+                            <th style="padding:12px;">بيانات العميل</th>
+                            <th style="padding:12px;">المنتجات المطلوبة</th>
+                            <th style="padding:12px;">الإجمالي</th>
+                            <th style="padding:12px;">حالة شحن الطلب</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminOrdersTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="editProductModal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:none; justify-content:center; align-items:center; z-index:9999; padding:20px; overflow-y:auto;">
+        <div style="background:var(--card-bg); border-radius:var(--radius-lg); padding:30px; width:100%; max-width:650px; box-shadow:var(--shadow-lg); direction:rtl;">
+            <h3 style="color:var(--primary-color); border-bottom:2px solid var(--border-color); padding-bottom:10px; margin-top:0;"><i class="fas fa-edit"></i> تعديل بيانات المنتج الحالي</h3>
+            
+            <form id="editProductForm" style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-top:15px;">
+                <input type="hidden" id="editPId">
+                
+                <div><label>اسم المنتج (Ar):</label><input type="text" id="editPTitleAr" class="form-control" required></div>
+                <div><label>اسم المنتج (En):</label><input type="text" id="editPTitleEn" class="form-control" required></div>
+                <div><label>السعر (ج.م):</label><input type="number" id="editPPrice" class="form-control" min="1" required></div>
+                <div><label>المخزون:</label><input type="number" id="editPStock" class="form-control" min="0" required></div>
+                <div><label>التصنيف (Ar):</label><input type="text" id="editPCategoryAr" class="form-control" required></div>
+                <div><label>التصنيف (En):</label><input type="text" id="editPCategoryEn" class="form-control" required></div>
+                
+                <div style="grid-column: 1 / -1;">
+                    <label>تعديل/تحديث صور المنتج:</label>
+                    <div class="images-upload-grid">
+                        <div><input type="file" id="editPImgFile1" class="form-control" accept="image/*"><img id="editPImgPreview1" class="img-preview-mini"></div>
+                        <div><input type="file" id="editPImgFile2" class="form-control" accept="image/*"><img id="editPImgPreview2" class="img-preview-mini"></div>
+                        <div><input type="file" id="editPImgFile3" class="form-control" accept="image/*"><img id="editPImgPreview3" class="img-preview-mini"></div>
+                    </div>
+                </div>
+
+                <div style="grid-column: 1 / -1;"><label>الوصف التفصيلي (Ar):</label><textarea id="editPDescAr" class="form-control" rows="2" required></textarea></div>
+                
+                <div style="grid-column: 1 / -1; display:flex; gap:10px; margin-top:10px;">
+                    <button type="submit" class="btn btn-success" style="flex:2; padding:12px; font-weight:700;"><i class="fas fa-save"></i> حفظ التعديلات ونشرها ✨</button>
+                    <button type="button" id="closeModalBtn" class="btn" style="flex:1; background:var(--border-color); color:var(--text-color);">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

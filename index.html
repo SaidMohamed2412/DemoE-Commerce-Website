@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجري الذكي - الصفحة الرئيسية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* لمسات UI إضافية مخصصة للـ Hero والـ Controls في الرئيسية */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color), #1e1b4b);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-color);
+            margin-bottom: 40px;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+        .hero-section h1 { font-size: 2.5rem; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .hero-section p { font-size: 1.1rem; margin-top: 12px; opacity: 0.9; }
+        
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .category-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--text-color);
+            transition: all var(--transition-speed);
+        }
+        .category-btn.active, .category-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .search-filter-bar {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        .search-wrapper { position: relative; flex: 2; min-width: 260px; }
+        .search-wrapper i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-wrapper input { padding-right: 45px; }
+
+        .select-wrapper { flex: 1; min-width: 160px; }
+
+        .category-title {
+            font-size: 1.6rem;
+            margin: 40px 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+
+    <header></header>
+
+    <main>
+        <section class="hero-section">
+            <h1 id="heroTitle">مرحباً بك في متجرنا  </h1>
+            <p id="heroSub">اكتشف أفضل المنتجات الموزعة حسب التصنيفات بدعم كامل للمخزون أوفلاين</p>
+        </section>
+
+        <div class="container">
+            <div class="filter-container" id="categoriesFilter"></div>
+
+            <div class="search-filter-bar">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" class="form-control" placeholder="ابحث باسم المنتج أو التصنيف فوراً...">
+                </div>
+                <div class="select-wrapper">
+                    <select id="sortSelect" class="form-control">
+                        <option value="">↕️ ترتيب حسب</option>
+                        <option value="low">السعر: من الأقل للأعلى</option>
+                        <option value="high">السعر: من الأعلى للأقل</option>
+                        <option value="latest">الأحدث أولاً</option>
+                    </select>
+                </div>
+                <div class="select-wrapper">
+                    <select id="priceFilter" class="form-control">
+                        <option value="">💰 كل الأسعار</option>
+                        <option value="100">أقل من   100 ج .م</option>
+                        <option value="500">أقل من  500 ج.م</option>
+                        <option value="1000">أقل من 1000 ج. م</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="sectionsWrapper"></div>
+        </div>
+    </main>
+
+    <footer></footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

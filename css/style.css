@@ -1,0 +1,509 @@
+/* ==========================================================================
+   1. المتغيرات والأنظمة اللونية الحديثة (Modern UI/UX variables)
+   ========================================================================== */
+:root {
+    --primary-color: #4f46e5;       /* نيون بنفسجي عصري */
+    --primary-hover: #4338ca;
+    --secondary-color: #f59e0b;     /* برتقالي ذهبي للتقييمات */
+    --success-color: #10b981;       /* أخضر ناصع للمخزون والسلة */
+    --danger-color: #ef4444;        /* أحمر حيوي للمفضلة والتوست */
+    --warning-color: #f59e0b;
+    --bg-color: #f8fafc;            /* خلفية مريحة جداً للعين */
+    --card-bg: #ffffff;
+    --text-color: #0f172a;          /* نص قاتم وواضح */
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --nav-bg: rgba(255, 255, 255, 0.85); /* هيدر زجاجي شفاف */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.02);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(79, 70, 229, 0.1), 0 4px 6px -4px rgba(79, 70, 229, 0.05);
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --transition-speed: 0.25s;
+}
+
+body.dark-mode {
+    --bg-color: #0f172a;            /* خلفية داكنة عميقة */
+    --card-bg: #1e293b;             /* كروت بلون أزرق داكن جذاب */
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --nav-bg: rgba(30, 41, 59, 0.85);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* تهيئة وتصفير الهوامش */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   2. الهيدر والـ Floating Navbar (التصميم الزجاجي المتجاوب)
+   ========================================================================== */
+.modern-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-speed);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 75px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.nav-menu ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 8px;
+}
+
+.nav-link {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all var(--transition-speed);
+}
+
+.nav-link:hover {
+    background-color: var(--border-color);
+    color: var(--primary-color);
+}
+
+.nav-link .badge {
+    padding: 2px 7px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 20px;
+    color: white;
+}
+.badge-cart { background-color: var(--success-color); }
+.badge-fav { background-color: var(--danger-color); }
+
+.admin-glow {
+    border: 1px solid rgba(79, 70, 229, 0.3);
+    background: rgba(79, 70, 229, 0.05);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-circle-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all var(--transition-speed);
+}
+
+.action-circle-btn:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.menu-hamburger {
+    display: none;
+}
+
+/* ==========================================================================
+   3. كروت المنتجات والشبكة الذكية المتجاوبة (Responsive Grids)
+   ========================================================================== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.product-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-speed);
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: rgba(79, 70, 229, 0.2);
+}
+
+.product-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    background: #ffffff;
+    padding: 10px;
+}
+
+.stock-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 30px;
+    color: #fff;
+    z-index: 10;
+}
+.stock-in { background-color: var(--success-color); }
+.stock-low { background-color: var(--secondary-color); }
+.stock-out { background-color: var(--danger-color); }
+
+.product-price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin: 12px 0;
+}
+
+.card-footer-buttons {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   4. الأزرار والحقول الموحدة (UI Controls)
+   ========================================================================== */
+.btn {
+    border: none;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all var(--transition-speed);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+.btn-success:hover { background-color: #059669; }
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+.btn-danger:hover { background-color: #dc2626; }
+
+.btn-logout-nav {
+    background: transparent;
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+    padding: 8px 16px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+.btn-logout-nav:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-login-nav {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-speed);
+}
+
+/* حقول المدخلات */
+.form-control, .input-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all var(--transition-speed);
+}
+.form-control:focus, .input-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ==========================================================================
+   5. نظام التوست المتقدم الخارق (Advanced Toast Notifications Container)
+   ========================================================================== */
+#toast-container {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+}
+
+.toast-card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 16px 24px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 320px;
+    max-width: 450px;
+    animation: slideIn var(--transition-speed) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    border-right: 5px solid var(--success-color);
+}
+
+.toast-card.danger { border-right-color: var(--danger-color); }
+.toast-card.warning { border-right-color: var(--warning-color); }
+
+.toast-icon { font-size: 1.3rem; display: flex; align-items: center; }
+.toast-card.success .toast-icon { color: var(--success-color); }
+.toast-card.danger .toast-icon { color: var(--danger-color); }
+
+.toast-message { font-size: 0.95rem; font-weight: 600; }
+
+.toast-card.fade-out {
+    animation: fadeOut var(--transition-speed) forwards;
+}
+
+/* ==========================================================================
+   6. الفوتر العصري (Modern Footer)
+   ========================================================================== */
+.modern-footer {
+    background-color: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+    padding: 60px 0 30px 0;
+    margin-top: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-about h3, .footer-logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 16px;
+}
+
+.footer-about p { color: var(--text-muted); font-size: 0.95rem; max-width: 360px; }
+.footer-links h4, .footer-contact h4 { font-size: 1.1rem; margin-bottom: 20px; font-weight: 700; }
+.footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; transition: color var(--transition-speed); font-weight: 500; }
+.footer-links a:hover { color: var(--primary-color); }
+.footer-contact p { color: var(--text-muted); margin-bottom: 10px; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    color: var(--success-color);
+}
+.status-indicator::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: var(--success-color);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   7. الاستعلامات التكيفية (Responsive Media Queries)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        top: 75px;
+        right: -100%;
+        width: 280px;
+        height: calc(100vh - 75px);
+        background-color: var(--card-bg);
+        border-left: 1px solid var(--border-color);
+        padding: 30px 24px;
+        box-shadow: var(--shadow-lg);
+        transition: right var(--transition-speed) ease-in-out;
+    }
+    .nav-menu.active { right: 0; }
+    .nav-menu ul { flex-direction: column; align-items: flex-start; gap: 15px; }
+    .nav-link { width: 100%; }
+    .menu-hamburger { display: flex; }
+    .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+}
+
+@keyframes slideIn { from { transform: translateX(-120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes fadeOut { to { transform: translateY(20px); opacity: 0; } }
+/* ==========================================================================
+   تنسيقات خاصة بحل مشكلة تمدد الرسوم البيانية في لوحة التحكم
+   ========================================================================== */
+.chart-canvas-container {
+    position: relative !important;
+    height: 320px !important;
+    width: 100% !important;
+    max-height: 320px !important;
+    overflow: hidden !important;
+    display: block !important;
+}
+
+.my-chart-card {
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-speed);
+}
+
+.my-chart-card:hover {
+    transform: translateY(-2px);
+}
+/* --- تحسينات التجاوب لصفحة تفاصيل المنتج على الموبايل --- */
+@media (max-width: 768px) {
+    /* تحويل طريقة العرض من أفقي (بجانب بعض) إلى رأسي (تحت بعض) */
+    .product-details-container {
+        flex-direction: column !important;
+        gap: 20px !important;
+        padding: 10px !important;
+    }
+
+    /* ضبط حجم معرض الصور ليملأ شاشة الهاتف */
+    .product-gallery {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    #mainProductView {
+        max-height: 300px !important; /* تقليل الارتفاع ليناسب الموبايل */
+        padding: 5px !important;
+    }
+
+    /* تكبير حجم مصغرات الصور لسهولة الضغط عليها بالإصبع */
+    .product-gallery div img {
+        width: 55px !important;
+        height: 55px !important;
+    }
+
+    /* ضبط صندوق البيانات والتكست */
+    .product-info-box {
+        width: 100% !important;
+        padding: 10px !important;
+        text-align: center; /* جعل النصوص في المنتصف على الموبايل لشكل أفضل */
+    }
+
+    .product-info-box h2 {
+        font-size: 1.5rem !important; /* تصغير عنوان المنتج ليناسب شاشة الهاتف */
+    }
+
+    /* جعل السعر والمخزون تحت بعض أو متناسقين */
+    .product-info-box div {
+        justify-content: center !important;
+        flex-wrap: wrap;
+    }
+
+    /* جعل زر إضافة للسلة مريح وكبير على الموبايل */
+    .product-info-box .btn-primary {
+        padding: 16px !important;
+        font-size: 1.2rem !important;
+        border-radius: 8px !important;
+    }
+}
